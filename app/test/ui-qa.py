@@ -1,0 +1,45 @@
+import os, subprocess, tempfile
+# Requires installed Python Playwright and Chromium: python -m playwright install chromium
+from playwright.sync_api import sync_playwright
+with tempfile.TemporaryDirectory() as d:
+ p=subprocess.Popen(['node','server.mjs'],env={**os.environ,'PORT':'3051','DB_PATH':d+'/ui.sqlite'},stdout=subprocess.PIPE,text=True)
+ try:
+  print(p.stdout.readline().strip())
+  with sync_playwright() as pw:
+   browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+   page=browser.new_page(viewport={'width':1440,'height':1000},device_scale_factor=1)
+   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+   page.goto('http://127.0.0.1:3051/')
+   page.get_by_text('관리자 (admin)').click()
+   page.get_by_role('button',name='로그인',exact=True).click()
+   page.get_by_role('heading',name='운영 대시보드').wait_for()
+   page.get_by_role('heading',name='최근 장애 및 요청').wait_for()
+   page.screenshot(path='docs/dashboard.png',full_page=True)
+   page.get_by_role('button',name='전산자산 관리').click()
+   page.get_by_role('button',name='+ 자산 등록').click()
+   page.get_by_label('자산번호').fill('UI-TEST-01')
+   page.get_by_label('자산명').fill('UI 테스트 자산')
+   page.get_by_label('부서',exact=True).fill('경영지원팀')
+   page.get_by_label('사용자',exact=True).fill('박현업')
+   page.get_by_role('button',name='저장').click()
+   page.get_by_text('UI 테스트 자산',exact=True).wait_for()
+   page.screenshot(path='docs/assets.png',full_page=True)
+   page.get_by_role('button',name='장애·요청 관리').click()
+   page.get_by_role('button',name='+ 요청 접수').click()
+   page.get_by_label('제목').fill('UI 요청 테스트')
+   page.get_by_label('상세 내용').fill('장애 처리 테스트')
+   page.get_by_role('button',name='저장').click()
+   page.get_by_text('UI 요청 테스트',exact=True).wait_for()
+   page.get_by_role('row').filter(has_text='UI 요청 테스트').get_by_role('button',name='상세').click()
+   page.get_by_label('처리 상태').select_option(label='처리중')
+   page.get_by_label('담당자').select_option(label='이전산')
+   page.get_by_role('button',name='저장').click()
+   page.get_by_role('row').filter(has_text='UI 요청 테스트').get_by_text('처리중',exact=True).wait_for()
+   page.screenshot(path='docs/tickets.png',full_page=True)
+   page.get_by_role('button',name='감사 로그').click()
+   page.get_by_text('UI 요청 테스트',exact=True).wait_for()
+   assert not errors, errors
+   print('PASS: login, dashboard, asset creation, ticket creation, assignment/status update, audit log, no page JS errors')
+   browser.close()
+ finally:
+  p.terminate();p.wait()

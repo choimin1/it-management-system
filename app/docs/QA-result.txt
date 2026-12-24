@@ -1,0 +1,34 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> it-management-system@1.1.0 test
+> node --test test/*.test.mjs
+
+✔ 01 anonymous access denied (298.604551ms)
+✔ 02 incorrect password rejected (62.216418ms)
+✔ 03 login all roles (151.451888ms)
+✔ 04 dashboard seed counts (3.254636ms)
+✔ 05 asset creation and duplicate rejection (7.390152ms)
+✔ 06 staff asset update (3.49989ms)
+✔ 07 employee cannot manage assets (3.233864ms)
+✔ 08 employee asset privacy (2.815593ms)
+✔ 09 create employee ticket (2.917787ms)
+✔ 10 invalid status transition denied (3.153713ms)
+✔ 11 assignment required (3.632011ms)
+✔ 12 valid lifecycle (18.633417ms)
+✔ 13 employee cannot change tickets (2.155285ms)
+✔ 14 audit restricted and records present (4.894402ms)
+✔ 15 role update invalidates session (5.647309ms)
+✔ 16 asset change history & employee denial (97.541015ms)
+✔ 17 new user creation, login, disable and reactivate (180.839279ms)
+✔ 18 resolution requires cause and action; no-op not logged (17.371362ms)
+✔ 19 CSV export and access control (70.200872ms)
+✔ 20 logout invalidates session (3.256278ms)
+✔ 21 v1.0 database migration and restart preserve data (469.527598ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1126.858155
